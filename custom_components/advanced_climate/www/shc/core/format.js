@@ -1,6 +1,15 @@
 // Texts, times, dates, temperatures and durations as the user reads them.
 
-import { dateLanguage, translate } from "./i18n.js";
+import { dateLanguage, textLanguage, translate } from "./i18n.js";
+
+const ITALIAN_PRESET_NAMES = new Map([
+  ["home", "In casa"],
+  ["sleep", "Notte"],
+  ["eco", "Eco"],
+  ["away", "Assenza"],
+  ["comfort", "Comfort"],
+  ["activity", "Attività"],
+]);
 
 export const esc = (value) =>
   String(value ?? "").replace(/[&<>"']/g, (c) =>
@@ -47,7 +56,12 @@ export const FormatMixin = (Base) =>
 
     /** Name of a level for the user (custom names included). */
     _presetName(attrs, preset) {
-      const name = preset === "frost" ? this._t("frost_level") : (attrs.preset_names && attrs.preset_names[preset]) || preset;
+      let name = attrs.preset_names?.[preset] || preset;
+      if (preset === "frost") {
+        name = this._t("frost_level");
+      } else if (name === preset && textLanguage(this._hass) === "it") {
+        name = ITALIAN_PRESET_NAMES.get(preset) ?? preset;
+      }
       // Shown as a name: the first letter capital (Home, Eco, Antiîngheț).
       const text = String(name ?? "");
       return text ? text.charAt(0).toLocaleUpperCase(this._lang()) + text.slice(1) : text;

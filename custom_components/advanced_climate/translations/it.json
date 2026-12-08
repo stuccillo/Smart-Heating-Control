@@ -1141,12 +1141,12 @@
     },
     "preset": {
       "options": {
-        "home": "Home",
-        "sleep": "Sleep",
+        "home": "In casa",
+        "sleep": "Notte",
         "eco": "Eco",
-        "away": "Away",
+        "away": "Assenza",
         "comfort": "Comfort",
-        "activity": "Activity"
+        "activity": "Attività"
       }
     },
     "weekday": {
@@ -1213,7 +1213,7 @@
           "description": "Qualsiasi entità della stanza (o il suo termostato)."
         },
         "preset": {
-          "name": "Preset",
+          "name": "Livello",
           "description": "Livello da impostare."
         },
         "temperature": {

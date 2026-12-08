@@ -158,6 +158,27 @@ dettagli sono nella [guida](docs/guide/13-panel.md) (in inglese).
 
 Richiede Home Assistant **2026.6.0** o successivo.
 
+Per usare l'interfaccia in italiano, seleziona **Italiano** come lingua nel
+tuo profilo Home Assistant.
+
+### Caldaia centralizzata con un solo sensore
+
+Se in Home Assistant hai già un relè `switch` che comanda la caldaia e un
+sensore di temperatura ambiente `sensor`, puoi gestire tutta la casa come
+un'unica zona.
+
+1. In **Riscaldamento di tutta la casa**, scegli **Interruttore (relè)**.
+2. Seleziona il relè della caldaia e il sensore di temperatura ambiente.
+3. Usa il programma della zona per impostare gli orari e le temperature.
+   Puoi lasciare vuota la lista delle persone per seguire il programma a
+   prescindere dalla presenza.
+
+Valvole termostatiche, stanze aggiuntive, sensori delle finestre e sensore
+esterno sono facoltativi. Se il relè è già gestito da **Generic Thermostat**,
+seleziona invece l'entità `climate` del termostato in Smart Heating Control.
+Generic Thermostat legge il sensore e comanda il relè. Smart Heating Control
+seleziona i preset in base al programma.
+
 **Non sai cosa scegliere?** Il
 [configuratore interattivo](https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html)
 (in inglese o rumeno) parte da cosa scalda la tua casa e compila le risposte
