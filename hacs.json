@@ -1,7 +1,5 @@
 {
   "name": "Smart Heating Control",
   "homeassistant": "2026.6.0",
-  "render_readme": true,
-  "zip_release": true,
-  "filename": "advanced_climate.zip"
+  "render_readme": true
 }
